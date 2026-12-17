@@ -1,19 +1,18 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
-import CourseItem from "./components/CourseItem/CourseItem";
 import Header from "./components/Header/Header";
 import HomePage from "./pages/HomePage/HomePage";
 import ContactPage from "./pages/ContactPage/ContactPage";
 import AboutPage from "./pages/AboutPage/AboutPage";
 import SingelPage from "./pages/SingelPage/SingelPage";
+import CreatePage from "./pages/CreatePage/CreatePage";
 import axios from "axios";
 import { useEffect } from "react";
 import { useState } from "react";
 
 function App() {
-  const [newCourses, setNewCourses] = useState([]);
-
-  console.log(newCourses);
+  // здесь хранятся курсы, которые пришли из базы данных (api/db.json)
+  const [courses, setCourses] = useState([]);
 
   //             0     1      2
   // const array = [1, "Hello", false]
@@ -28,41 +27,6 @@ function App() {
   const arrayMens = ["Aiat", "Insan", "Bahram", "Meder"];
 
   const arrayGirls = ["Halima", "Saminura", "Nazik", "Hanzada"];
-
-  const courses = [
-    {
-      name: "HTML",
-      duration: 3,
-      descr: "Html - its good",
-      time: 2,
-      id: 1,
-      status: "finish",
-    },
-    {
-      name: "CSS",
-      duration: 3,
-      descr: "CSS - its good",
-      time: 2,
-      id: 2,
-      status: "finish",
-    },
-    {
-      name: "JS",
-      duration: 3,
-      descr: "JS - its good",
-      time: 2,
-      id: 3,
-      status: "unFinished",
-    },
-    {
-      name: "REACT JS",
-      duration: 3,
-      descr: "REACT JS - its good",
-      time: 2,
-      id: 4,
-      status: "unFinished",
-    },
-  ];
 
   // == - не строгое неравенство ()
 
@@ -98,15 +62,20 @@ function App() {
 
   console.log(newNumbers);
 
-  useEffect(() => {
-    axios
+  // GET - получаем все курсы и сохраняем их в useState
+  const getCourses = () => {
+    return axios
       .get("http://localhost:8008/courses")
-      .then((response) => setNewCourses(response.data));
+      .then((response) => setCourses(response.data))
+      .catch((error) => console.log("Не удалось загрузить курсы:", error));
+  };
+
+  // [] - запрос выполнится один раз, при первой загрузке сайта
+  useEffect(() => {
+    getCourses();
   }, []);
 
   // не завершеные курсы вывести
-
-  console.log(newCourses);
 
   return (
     <div className="App">
@@ -120,6 +89,8 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/aboutUs" element={<AboutPage />} />
         <Route path="/course/:id" element={<SingelPage />} />
+        {/* getCourses нужен, чтобы после создания курса обновить список */}
+        <Route path="/create" element={<CreatePage getCourses={getCourses} />} />
       </Routes>
 
       {/* path - смотрит на адресную строку и с помощью element выдает вам нужную страницу */}

@@ -1,12 +1,36 @@
 {
   "courses": [
     {
+      "id": "1",
       "name": "HTML",
       "duration": 3,
-      "descr": "Html - its good",
+      "descr": "HTML - основа любой веб-страницы: теги, структура, формы",
       "time": 2,
-      "id": 1,
       "status": "finish"
+    },
+    {
+      "id": "2",
+      "name": "CSS",
+      "duration": 3,
+      "descr": "CSS - внешний вид сайта: цвета, отступы, flexbox, адаптив",
+      "time": 2,
+      "status": "finish"
+    },
+    {
+      "id": "3",
+      "name": "JS",
+      "duration": 3,
+      "descr": "JavaScript - логика на странице: переменные, функции, массивы, запросы",
+      "time": 2,
+      "status": "unFinished"
+    },
+    {
+      "id": "4",
+      "name": "REACT JS",
+      "duration": 3,
+      "descr": "React - сайты из компонентов: props, useState, useEffect, роутинг",
+      "time": 2,
+      "status": "unFinished"
     }
   ]
 }

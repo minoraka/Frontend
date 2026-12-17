@@ -6,7 +6,7 @@ const CourseItem = (props) => {
 
   return (
     <div>
-      <div className="courseItem" style={{ background: props.status == "finish" ? "green" : "red" }}>
+      <div className="courseItem" style={{ background: props.status === "finish" ? "green" : "red" }}>
 
         <div className="courseLeft">
           <h2>Title: {props.title} </h2>
